@@ -1,0 +1,1 @@
+IPMI_EXPORTER_OPTS="--config.file==/etc/prometheus/ipmi.yml"

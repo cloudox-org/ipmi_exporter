@@ -1,0 +1,18 @@
+# -*- mode: conf -*-
+
+[Unit]
+Description=Prometheus exporter for IPMI metrics
+Documentation=https://github.com/prometheus-community/ipmi_exporter
+After=network.target
+
+[Service]
+EnvironmentFile=-/etc/default/ipmi_exporter
+User=prometheus
+ExecStart=/usr/bin/ipmi_exporter $IPMI_EXPORTER_OPTS
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+
+
+[Install]
+WantedBy=multi-user.target
