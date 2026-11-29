@@ -4,7 +4,7 @@
 
 Name: ipmi_exporter
 Version: 1.10.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Prometheus exporter for IPMI metrics
 License: MIT
 URL:     https://github.com/prometheus-community/ipmi_exporter
@@ -57,5 +57,8 @@ exit 0
 %config(noreplace) %{_sysconfdir}/prometheus/%{name}.yml
 
 %changelog
-* Thu Apr 09 2026 Ivan Garcia <igarcia@cloudox.org> - 1.10.1
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.10.1-2
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix spec typos and normalize summary/changelog
+* Thu Apr 09 2026 Ivan Garcia <igarcia@cloudox.org> - 1.10.1-1
 - Initial packaging for the 1.10.1 branch
